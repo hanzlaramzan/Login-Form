@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            transition: transform 0.3s ease;
+        }
+
+        form:hover {
+            transform: translateY(-5px);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #2575fc;
+            box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.2);
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            transform: scale(1.02);
+        }
+
+        button[type="submit"]:active {
+            transform: scale(0.98);
+        }
+
+        /* Responsive design */
+        @media (max-width: 480px) {
+            form {
+                padding: 30px 25px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            input[type="text"],
+            input[type="password"] {
+                padding: 12px;
+            }
+            
+            button[type="submit"] {
+                padding: 14px;
+            }
+        }
+
+        /* Adding some animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        form {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Style for the form elements container */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        /* Custom focus styles for accessibility */
+        input:focus-visible {
+            outline-offset: 2px;
+        }
+
+        /* Placeholder styling */
+        ::placeholder {
+            color: #999;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Login Form</h1>
+    <form action="form.save" method="post">
+        <div class="form-group">
+            <label for="text">Name</label>
+            <input type="text" name="name" placeholder="Enter your username">
+        </div>
+
+         <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" name="email" placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" name="password" placeholder="Enter your password">
+        </div>
+       
+
+        <button type="submit">Submit</button>
+    </form>
+
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(event) {
+            // Prevent form from submitting normally
+            event.preventDefault();
+            
+            // Get form values
+            const name = event.target.name.value.trim();
+            const email = event.target.email.value.trim();
+            const password = event.target.password.value.trim();
+            const form = event.target; // Store reference to the form
+            
+    
+            if (name === '' || email === '' || password === '') {
+                alert('Please fill in all fields.');
+            } else if(!email.includes('@')){
+                alert('Please enter a valid email address.')
+            }else if(password.length < 8){
+                alert('Password must be at least 8 characters long.');
+            }
+             else {
+                alert('User Login Successful!');
+                 // Clear all form fields after successful validation
+                form.reset();
+            }
+        });
+    </script>
+    
+</body>
+</html>
